@@ -1,0 +1,302 @@
+<<!DOCTYPE html><html><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;"><meta http-equiv="x-dns-prefetch-control" content="off"><script src="https://puc.poecdn.net/authenticated_preview_page/standard.3ef2c256959faf5a756d.js"></script>
+    <meta charset="utf-8">
+    <title>ًWeekly Selary Repo</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script src="https://puc.poecdn.net/authenticated_preview_page/disableWebRTC.9710cebe07429a9e8e06.js"></script><meta name="x-poe-allow-downloads" content="true"><meta name="x-poe-datastore-behavior" content="disabled"><script src="https://puc.poecdn.net/authenticated_preview_page/tw.50ec1b0612bf5b0c30a5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/deps.faccd16000d314dc16d5.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/exports.b0f0f482cdeb5302b0b9.js"></script><script src="https://puc.poecdn.net/authenticated_preview_page/renderer.75c73ae6b4235f62945a.js"></script><script>Object.defineProperty(exports, "__esModule", {value: true}); function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }var _react = require('react'); var _react2 = _interopRequireDefault(_react);
+
+
+
+
+
+
+
+var _lucidereact = require('lucide-react');
+
+ function WeeklySalesReportForm() {
+  const [isSubmitting, setIsSubmitting] = _react.useState.call(void 0, false);
+  const [submitSuccess, setSubmitSuccess] = _react.useState.call(void 0, false);
+  
+  const [formData, setFormData] = _react.useState.call(void 0, {
+    headName: '',
+    region: '',
+    weekEnding: '',
+    headcountChange: 'no_change',
+    headcountReason: '',
+    decreaseCount: 1,
+    retentionSteps: [''],
+    teamAchievementProjection: '',
+    below85Count: 0,
+    below85Actions: [],
+    shippingCount: 0,
+    shippingActions: []
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    
+    if (type === 'checkbox') {
+      setFormData(prev => ({ ...prev, [name]: checked }));
+    } else if (name === 'headcountChange') {
+      setFormData(prev => ({ 
+        ...prev, 
+        [name]: value,
+        decreaseCount: value === 'decrease' ? Math.max(1, prev.decreaseCount) : prev.decreaseCount,
+        retentionSteps: value === 'decrease' && prev.retentionSteps.length === 0 ? [''] : prev.retentionSteps
+      }));
+    } else {
+      setFormData(prev => ({ ...prev, [name]: value }));
+    }
+  };
+
+  const handleDynamicCountChange = (e, countField, arrayField) => {
+    const rawValue = e.target.value;
+    const count = rawValue === '' ? '' : Math.max(0, parseInt(rawValue, 10) || 0);
+    const arrayLength = count === '' ? 0 : count;
+
+    setFormData(prev => {
+      const newArray = [...prev[arrayField]];
+      if (arrayLength > newArray.length) {
+        for (let i = newArray.length; i < arrayLength; i++) {
+          newArray.push('');
+        }
+      } else if (arrayLength < newArray.length) {
+        newArray.length = arrayLength;
+      }
+      return { ...prev, [countField]: count, [arrayField]: newArray };
+    });
+  };
+
+  const handleDynamicArrayItemChange = (index, value, arrayField) => {
+    setFormData(prev => {
+      const newArray = [...prev[arrayField]];
+      newArray[index] = value;
+      return { ...prev, [arrayField]: newArray };
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbydtxS6p7xp5TCVfQeIQ0Y1wUyGGns6lzoCqdYBzubQ5WojKjiW4h-yB0lG5l_gG2mL/exec';
+
+    try {
+      // If you haven't set up the URL yet, we'll just simulate a delay
+      if (GOOGLE_SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
+        console.log('Form Data:', formData);
+        await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate network request
+        alert('Please replace YOUR_WEB_APP_URL_HERE with your actual Google Script URL to save to a sheet. Check console for data.');
+      } else {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(formData),
+        });
+        
+        if (!response.ok) throw new Error('Network response was not ok');
+      }
+      
+      setSubmitSuccess(true);
+      // Optional: Reset form here
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert('There was an error submitting the form. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  if (submitSuccess) {
+    return (
+      _react2.default.createElement('div', { className: "min-h-screen bg-gray-50 flex items-center justify-center p-4"     ,}
+        , _react2.default.createElement('div', { className: "max-w-md w-full bg-white rounded-xl shadow-lg p-8 text-center"      ,}
+          , _react2.default.createElement('div', { className: "w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4"         ,}
+            , _react2.default.createElement(_lucidereact.Save, { className: "w-8 h-8" ,} )
+          )
+          , _react2.default.createElement('h2', { className: "text-2xl font-bold text-gray-900 mb-2"   ,}, "Report Submitted!" )
+          , _react2.default.createElement('p', { className: "text-gray-600 mb-6" ,}, "Your weekly sales performance report has been successfully recorded."        )
+          , _react2.default.createElement('button', { 
+            onClick: () => {
+              setSubmitSuccess(false);
+              window.scrollTo(0, 0);
+            },
+            className: "w-full bg-blue-600 text-white rounded-md py-2 px-4 hover:bg-blue-700 transition-colors"       ,}
+, "Submit Another Report"
+
+          )
+        )
+      )
+    );
+  }
+
+  return (
+    _react2.default.createElement('div', { className: "min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 font-sans"      ,}
+      , _react2.default.createElement('div', { className: "max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden"     ,}
+
+        , _react2.default.createElement('div', { className: "bg-blue-800 px-8 py-6 text-white"   ,}
+          , _react2.default.createElement('div', { className: "flex items-center space-x-3"  ,}
+            , _react2.default.createElement(_lucidereact.ClipboardList, { className: "h-8 w-8 text-blue-200"  ,} )
+            , _react2.default.createElement('h1', { className: "text-2xl font-bold" ,}, "Weekly Sales Performance Report"   )
+          )
+          , _react2.default.createElement('p', { className: "mt-2 text-blue-200 text-sm"  ,}, "Confidential internal reporting for Team Heads. Please complete all required fields accurately."
+
+          )
+        )
+
+        , _react2.default.createElement('form', { onSubmit: handleSubmit, className: "p-8 space-y-8" ,}
+
+          /* General Info */
+          , _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-3 gap-6"   ,}
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Team Head Name"  )
+              , _react2.default.createElement('input', { type: "text", name: "headName", required: true, className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , onChange: handleInputChange, value: formData.headName,} )
+            )
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Region / Territory"  )
+              , _react2.default.createElement('select', { name: "region", required: true, className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , onChange: handleInputChange, value: formData.region,}
+                , _react2.default.createElement('option', { value: "", disabled: true,}, "Select Region" )
+                , _react2.default.createElement('option', { value: "Hend",}, "Hend")
+                , _react2.default.createElement('option', { value: "Ali",}, "Ali")
+                , _react2.default.createElement('option', { value: "Abdelrahman",}, "Abdelrahman")
+                , _react2.default.createElement('option', { value: "Dunia",}, "Dunia")
+                , _react2.default.createElement('option', { value: "Yasmen",}, "Yasmen")
+                , _react2.default.createElement('option', { value: "Esraa saad" ,}, "Esraa saad" )
+                , _react2.default.createElement('option', { value: "Esraa salah" ,}, "Esraa salah" )
+                , _react2.default.createElement('option', { value: "Radwa",}, "Radwa")
+              )
+            )
+            , _react2.default.createElement('div', null
+              , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Week Ending" )
+              , _react2.default.createElement('input', { type: "date", name: "weekEnding", required: true, className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , onChange: handleInputChange, value: formData.weekEnding,} )
+            )
+          )
+
+          , _react2.default.createElement('hr', { className: "border-gray-200",} )
+
+          /* Team Headcount */
+          , _react2.default.createElement('div', null
+            , _react2.default.createElement('div', { className: "flex items-center space-x-2 mb-4"   ,}
+              , _react2.default.createElement(_lucidereact.Users, { className: "h-5 w-5 text-blue-600"  ,} )
+              , _react2.default.createElement('h2', { className: "text-lg font-semibold text-gray-900"  ,}, "Team Headcount Changes"  )
+            )
+            , _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-3 gap-6 mb-4"    ,}
+              , _react2.default.createElement('div', null
+                , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-2"    ,}, "Status")
+                , _react2.default.createElement('select', { name: "headcountChange", className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , onChange: handleInputChange, value: formData.headcountChange,}
+                  , _react2.default.createElement('option', { value: "no_change",}, "No Change" )
+                  , _react2.default.createElement('option', { value: "increase",}, "Increase")
+                  , _react2.default.createElement('option', { value: "decrease",}, "Decrease")
+                )
+              )
+              , _react2.default.createElement('div', { className: "md:col-span-2",}
+                , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-2"    ,}, "Reasons for Change"  )
+                , _react2.default.createElement('input', { type: "text", name: "headcountReason", placeholder: "e.g., New hire onboarded, Resignation, etc."     , className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-100 disabled:cursor-not-allowed"          , disabled: formData.headcountChange === 'no_change', onChange: handleInputChange, value: formData.headcountReason,} )
+              )
+            )
+
+            , formData.headcountChange === 'decrease' && (
+              _react2.default.createElement('div', { className: "bg-blue-50 rounded-lg p-5 border border-blue-100 mt-4"     ,}
+                , _react2.default.createElement('div', { className: "mb-4",}
+                  , _react2.default.createElement('label', { className: "block text-sm font-medium text-blue-900 mb-2"    ,}, "Number of Decrease Cases"   )
+                  , _react2.default.createElement('input', { type: "number", min: "1", className: "w-32 border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , value: formData.decreaseCount, onChange: (e) => handleDynamicCountChange(e, 'decreaseCount', 'retentionSteps'),} )
+                )
+                , _react2.default.createElement('div', { className: "space-y-4",}
+                  , formData.retentionSteps.map((step, index) => (
+                    _react2.default.createElement('div', { key: index, className: "bg-white p-4 rounded-md shadow-sm border border-gray-200"     ,}
+                      , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-2"    ,}, "Retention Steps Taken - Case #"     , index + 1)
+                      , _react2.default.createElement('textarea', { rows: "2", className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , value: step, onChange: (e) => handleDynamicArrayItemChange(index, e.target.value, 'retentionSteps'), required: true,})
+                    )
+                  ))
+                )
+              )
+            )
+          )
+
+          , _react2.default.createElement('hr', { className: "border-gray-200",} )
+
+          /* Performance Metrics */
+          , _react2.default.createElement('div', null
+            , _react2.default.createElement('div', { className: "flex items-center space-x-2 mb-4"   ,}
+              , _react2.default.createElement(_lucidereact.TrendingDown, { className: "h-5 w-5 text-blue-600"  ,} )
+              , _react2.default.createElement('h2', { className: "text-lg font-semibold text-gray-900"  ,}, "Team Performance Metrics"  )
+            )
+            , _react2.default.createElement('div', { className: "grid grid-cols-1 md:grid-cols-2 gap-6 mb-4"    ,}
+              , _react2.default.createElement('div', null
+                , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Team achievement projection % for target 2"      )
+                , _react2.default.createElement('div', { className: "relative rounded-md shadow-sm"  ,}
+                  , _react2.default.createElement('input', { type: "number", name: "teamAchievementProjection", min: "0", max: "100", step: "0.1", className: "w-full border border-gray-300 rounded-md py-2 pl-3 pr-8 focus:ring-blue-500 focus:border-blue-500"        , onChange: handleInputChange, value: formData.teamAchievementProjection, placeholder: "0",} )
+                  , _react2.default.createElement('div', { className: "absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"      ,}
+                    , _react2.default.createElement('span', { className: "text-gray-500 sm:text-sm" ,}, "%")
+                  )
+                )
+              )
+              , _react2.default.createElement('div', null
+                , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Count of members below 85%"    )
+                , _react2.default.createElement('input', { type: "number", name: "below85Count", min: "0", required: true, className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , onChange: (e) => handleDynamicCountChange(e, 'below85Count', 'below85Actions'), value: formData.below85Count,} )
+              )
+            )
+
+            , formData.below85Count > 0 && (
+              _react2.default.createElement('div', { className: "bg-red-50 rounded-lg p-5 border border-red-100 mt-4 space-y-4"      ,}
+                , _react2.default.createElement('h3', { className: "text-sm font-medium text-red-900 mb-2"   ,}, "Coaching Plans for Underperforming Members"    )
+                , formData.below85Actions.map((action, index) => (
+                  _react2.default.createElement('div', { key: `below85-${index}`, className: "bg-white p-4 rounded-md shadow-sm border border-gray-200"     ,}
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-2"    ,}, "Coaching steps taken - Member #"     , index + 1)
+                    , _react2.default.createElement('textarea', { rows: "2", className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , value: action, onChange: (e) => handleDynamicArrayItemChange(index, e.target.value, 'below85Actions'), required: true,})
+                  )
+                ))
+              )
+            )
+          )
+
+          , _react2.default.createElement('hr', { className: "border-gray-200",} )
+
+          /* Shipping Rate */
+          , _react2.default.createElement('div', null
+            , _react2.default.createElement('div', { className: "flex items-center space-x-2 mb-4"   ,}
+              , _react2.default.createElement(_lucidereact.Package, { className: "h-5 w-5 text-blue-600"  ,} )
+              , _react2.default.createElement('h2', { className: "text-lg font-semibold text-gray-900"  ,}, "Shipping Rate Performance"  )
+            )
+            , _react2.default.createElement('div', { className: "mb-4",}
+              , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-1"    ,}, "Count of underperforming members in shipping rate"      )
+              , _react2.default.createElement('input', { type: "number", name: "shippingCount", min: "0", required: true, className: "w-full md:w-1/2 border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"         , onChange: (e) => handleDynamicCountChange(e, 'shippingCount', 'shippingActions'), value: formData.shippingCount,} )
+            )
+
+            , formData.shippingCount > 0 && (
+              _react2.default.createElement('div', { className: "bg-orange-50 rounded-lg p-5 border border-orange-100 mt-4 space-y-4"      ,}
+                , _react2.default.createElement('h3', { className: "text-sm font-medium text-orange-900 mb-2"   ,}, "Action Plans for Shipping Rate Improvement"     )
+                , formData.shippingActions.map((action, index) => (
+                  _react2.default.createElement('div', { key: `shipping-${index}`, className: "bg-white p-4 rounded-md shadow-sm border border-gray-200"     ,}
+                    , _react2.default.createElement('label', { className: "block text-sm font-medium text-gray-700 mb-2"    ,}, "Action taken - Member #"    , index + 1)
+                    , _react2.default.createElement('textarea', { rows: "2", className: "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:ring-blue-500 focus:border-blue-500"        , value: action, onChange: (e) => handleDynamicArrayItemChange(index, e.target.value, 'shippingActions'), required: true,})
+                  )
+                ))
+              )
+            )
+          )
+
+          /* Submit */
+          , _react2.default.createElement('div', { className: "pt-6 flex justify-end"  ,}
+            , _react2.default.createElement('button', { 
+              type: "submit", 
+              disabled: isSubmitting,
+              className: "inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors disabled:opacity-70 disabled:cursor-not-allowed"                   ,}
+
+              , isSubmitting ? (
+                _react2.default.createElement(_lucidereact.Loader2, { className: "h-5 w-5 mr-2 animate-spin"   ,} )
+              ) : (
+                _react2.default.createElement(_lucidereact.Save, { className: "h-5 w-5 mr-2"  ,} )
+              )
+              , isSubmitting ? 'Submitting...' : 'Submit Weekly Report'
+            )
+          )
+
+        )
+      )
+    )
+  );
+} exports.default = WeeklySalesReportForm;</script></head>
+  <body>
+  
+
+<div id="preview-app"></div></body></html>
